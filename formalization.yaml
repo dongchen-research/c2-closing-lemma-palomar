@@ -1,0 +1,130 @@
+version: "v0.4"
+project:
+  name: "A counterexample to the C² closing lemma"
+  description: >-
+    On the product of the unit spheres S³ × S²⁵ there is a smooth diffeomorphism
+    f with a recurrent point in an open set O such that every diffeomorphism in
+    a C² neighborhood of f has no periodic point in O. Perturbations have
+    unrestricted support. For the same f and O there is an ergodic invariant
+    Borel probability ν with ν(O) ≥ 3/14. Almost every point for ν cannot be
+    approximated by periodic points of diffeomorphisms converging to f in C².
+    The Lyapunov spectrum of ν has 13 negative, one zero and 14 positive
+    exponents, counted with multiplicity.
+  authors: ["Dong Chen"]
+  responsible_maintainers: ["Dong Chen"]
+  license: "CC-BY-4.0"
+sources:
+  - title: "A counterexample to the C² closing lemma"
+    authors: ["Dong Chen"]
+    id: "hexagon:2612.11525"
+    type: paper
+    location: "Theorem 1.1 and Corollary 1.2, pages 1–2, December 29, 2026 submission"
+    relationship: formalizes
+    note: >-
+      The statement and proof development evolved together. The original Lean
+      project accompanied the December 29 manuscript. This version exposes the
+      two conclusions independently in Challenge.lean. The submission identifier
+      is supplied by the author.
+  - title: "Mathematical problems for the next century"
+    authors: ["Steve Smale"]
+    id: "https://doi.org/10.1007/BF03025291"
+    location: "Problem 10"
+    type: paper
+    relationship: background
+    note: "The comparison here concerns the unrestricted diffeomorphism problem in regularity C²."
+  - title: "The closing lemma"
+    authors: ["Charles C. Pugh"]
+    id: "https://doi.org/10.2307/2373413"
+    type: paper
+    relationship: background
+    note: "The positive result in the C¹ topology."
+  - title: "An ergodic closing lemma"
+    authors: ["Ricardo Mañé"]
+    id: "https://doi.org/10.2307/2007021"
+    type: paper
+    relationship: background
+    note: "The C¹ measure-theoretic result motivates the second statement."
+  - title: "A C∞ closing lemma for Hamiltonian diffeomorphisms of closed surfaces"
+    authors: ["Masayuki Asaoka", "Kei Irie"]
+    id: "https://doi.org/10.1007/s00039-016-0386-3"
+    type: paper
+    relationship: background
+    note: "Different dimension, map class, and closing conclusion."
+related_formalizations:
+  - title: "C² closing lemma, December 29 Lean development"
+    id: "https://github.com/dongchen-research/c2-closing-lemma/releases/tag/v1.0.0"
+    note: >-
+      This is a port of the author's earlier Lean project, not an independent proof.
+      All proof sources are included here. The release archive is identified by
+      SHA-256 in the README.
+classification:
+  arxiv: ["math.DS"]
+  msc2020: ["37C25", "37D25"]
+status:
+  scope: "Theorem 1.1 and Corollary 1.2 on S³ × S²⁵, with a common witness."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "ClosingClaim.theorem_1_1"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "ClosingClaim.theorem_1_1_and_corollary_1_2"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+automation:
+  methods:
+    - method: agent
+      models: ["ChatGPT Astra 6.3"]
+      framework: "ChatGPT"
+      tool_setup: >-
+        At the author's direction the model developed the counterexample,
+        reduced its dimension, produced the paper-and-pencil argument and
+        generated the original Lean formalization.
+    - method: other
+      models: ["ChatGPT Astra 6.3", "Anthropic Claude"]
+      tool_setup: "Literature search, preparation of figures and revision of the exposition."
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Ported the released Lean sources to the module system, repaired imports
+        and proofs, prepared the independent statements, connected them to the
+        existing proofs, and prepared build, audit and Comparator checks.
+  notes: "The human author selected the problem, directed the investigation and reported the review scope below."
+fidelity:
+  divergences: >-
+    The theorem uses the chart topology on the full C² diffeomorphism space.
+    The corollary repeats the theorem's witnesses and describes multiplicities
+    by two-sided tangent growth at almost every point. See README.md for the
+    precise scope. Other claims in the paper are outside this comparison.
+review:
+  status: "self-assessed"
+  notes: >-
+    The author reports checking and understanding the construction of the map
+    and the theorem statement. Human checking of the entire proof and all Lean
+    definitions is incomplete. No independent human certification is claimed.
+    The separate Lean statement audit and the automated checks are described
+    in the README.
+alignment:
+  namespace: "ClosingClaim"
+  statements:
+    - source: "Theorem 1.1"
+      lean: "ClosingClaim.theorem_1_1"
+      module: "Solution"
+      status: "proved"
+      note: "A positive return time is excluded at every point of the same open set for all maps in one open neighborhood."
+    - source: "Theorem 1.1 and Corollary 1.2"
+      lean: "ClosingClaim.theorem_1_1_and_corollary_1_2"
+      module: "Solution"
+      status: "proved"
+      note: "The measure, diffeomorphism and open set are quantified together. The exponent list precedes the almost-everywhere quantifier."
+acknowledgements: >-
+  Keith Burns suggested studying the closing problem with AI. Amie Wilkinson
+  encouraged circulation and shared a separate proposed four-dimensional
+  construction. This project concerns the 28-dimensional example only.

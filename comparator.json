@@ -1,0 +1,9 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ClosingClaim.theorem_1_1",
+    "ClosingClaim.theorem_1_1_and_corollary_1_2"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

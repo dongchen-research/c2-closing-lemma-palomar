@@ -1,0 +1,18 @@
+name = "ClosingVerification"
+version = "0.1.0"
+defaultTargets = ["ClosingVerification"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "ClosingVerification"
+roots = ["JournalV3", "Adapt", "AnalyticRigidity", "Assemble", "Block", "Bridge", "CircleRigidity", "CircleTests", "ClockTests", "ClosingVerification", "Conic", "Construction", "ContactDegree", "ContactRows", "ContactShape", "DigitSeparation", "Eliminate", "Entries", "Euler", "ExplicitOval", "Family", "FamilyRanks", "Fibers", "Full", "Generic", "GenericCount", "GenericDescent", "GenericProjection", "Ground", "Kernel", "MovingLift", "MovingMatch", "NomRows", "Nominal", "NominalSwitch", "ObsWeights", "Origin", "OvalAlgebra", "OvalConverse", "OvalGraph", "OvalNeighborhood", "OvalProperties", "OvalUniform", "ParameterChoice", "Parameters", "PoleRemoval", "RealBridge", "RealBuild", "RealContacts", "RealData", "RealDescent", "RealDirections", "RealPolar", "RealSignal", "RecoverBase", "RecoverLift", "Reduced", "Represent", "Retain", "Section10Clock", "Section10Coefficients", "Section10Direction", "Section10Modes", "Section10Projection", "Section10Rank", "SectionTen", "SepFamily", "Separate", "ShiftLift", "SlopeBounds", "SmoothParams", "SmoothSys", "SolveInitial", "SpecialCheck", "Starting.ConcreteInfinity", "Starting.Contact", "Starting.DigitsReal", "Starting.Geometry", "Starting.GeometryTheorem", "Starting.Homogeneous", "Starting.Infinity", "Starting.Motion", "Starting.Oval", "Starting.Persistence", "Starting.Quadrics", "Starting.QuadricsRank", "Starting.Rays", "Starting.Stability", "Starting.Twelve", "System", "Transfer", "TupleRank", "ZeroContacts"]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
