@@ -53,6 +53,7 @@ sources:
 related_formalizations:
   - title: "C² closing lemma, December 29 Lean development"
     id: "https://github.com/dongchen-research/c2-closing-lemma/releases/tag/v1.0.0"
+    relationship: adapts
     note: >-
       This is a port of the author's earlier Lean project, not an independent proof.
       All proof sources are included here. The release archive is identified by
