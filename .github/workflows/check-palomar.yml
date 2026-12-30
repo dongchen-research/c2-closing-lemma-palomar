@@ -1,0 +1,17 @@
+name: Palomar full check
+on:
+  push:
+    branches: ['palomar-preflight-7a213dc7']
+permissions:
+  contents: read
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: 'dongchen-research/c2-closing-lemma-palomar'
+      commit: '7a213dc77edf31a4a90d071aeac3d57c6302201c'
+      pipeline_commit: 'e6254aed82dfc3bace3b4a7109c2c29a1cca56e8'
+      request_id: 'dc7a213dc77e'
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path": "comparator.json", "authorization_relationship": "I am a responsible author or maintainer"}'
